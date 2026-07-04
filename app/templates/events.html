@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Events</h1>
+    <a href="{{ url_for('main.add_event') }}" class="btn btn-primary">+ Book New Event</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Type</th><th>Customer</th><th>Date</th><th>Guests</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.event_type }}</td>
+            <td>{{ event.customer.name }}</td>
+            <td>{{ event.event_date }}</td>
+            <td>{{ event.guest_count }}</td>
+            <td><span class="badge badge-{{ event.status|lower }}">{{ event.status }}</span></td>
+            <td><a href="{{ url_for('main.event_detail', event_id=event.id) }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No events booked yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

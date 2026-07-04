@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Generate Invoice{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Invoice for {{ event.event_type }} — {{ event.customer.name }}</h2>
+    <p><b>Calculated Total:</b> ₹{{ "%.2f"|format(event.total_cost()) }}</p>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.advance_paid.label }}
+            {{ form.advance_paid(class_="input") }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Invoice</button>
+        <a href="{{ url_for('main.event_detail', event_id=event.id) }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

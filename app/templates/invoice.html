@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Invoice{% endblock %}
+{% block content %}
+<div class="invoice-box">
+    <h2>Invoice #{{ invoice.id }}</h2>
+    <p><b>Customer:</b> {{ event.customer.name }} ({{ event.customer.phone }})</p>
+    <p><b>Event:</b> {{ event.event_type }} on {{ event.event_date }}</p>
+    <p><b>Guests:</b> {{ event.guest_count }}</p>
+    <hr>
+
+    <table class="data-table">
+        <thead><tr><th>Dish</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+        <tbody>
+            {% for line in event.menu_lines %}
+            <tr>
+                <td>{{ line.menu_item.name }}</td>
+                <td>{{ line.quantity }}</td>
+                <td>₹{{ "%.2f"|format(line.menu_item.price) }}</td>
+                <td>₹{{ "%.2f"|format(line.subtotal()) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cost-summary">
+        <p>Food Cost: ₹{{ "%.2f"|format(event.food_cost()) }}</p>
+        <p>Staff Cost: ₹{{ "%.2f"|format(event.staff_cost()) }}</p>
+        <p class="total"><b>Total: ₹{{ "%.2f"|format(invoice.total_amount) }}</b></p>
+        <p>Advance Paid: ₹{{ "%.2f"|format(invoice.advance_paid) }}</p>
+        <p class="total"><b>Balance Due: ₹{{ "%.2f"|format(invoice.balance_due()) }}</b></p>
+    </div>
+
+    <p class="hint">Generated on {{ invoice.generated_date.strftime('%d %b %Y, %I:%M %p') }}</p>
+    <button onclick="window.print()" class="btn btn-primary">Print Invoice</button>
+</div>
+{% endblock %}

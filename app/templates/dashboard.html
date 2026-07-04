@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.customers }}</div>
+        <div class="stat-label">Customers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.menu_items }}</div>
+        <div class="stat-label">Menu Items</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.staff }}</div>
+        <div class="stat-label">Staff</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.events }}</div>
+        <div class="stat-label">Total Events</div>
+    </div>
+    <div class="stat-card highlight">
+        <div class="stat-number">{{ stats.upcoming_events }}</div>
+        <div class="stat-label">Upcoming Events</div>
+    </div>
+</div>
+
+<h2>Recent Events</h2>
+<table class="data-table">
+    <thead>
+        <tr><th>Event</th><th>Customer</th><th>Date</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for event in recent_events %}
+        <tr>
+            <td>{{ event.event_type }}</td>
+            <td>{{ event.customer.name }}</td>
+            <td>{{ event.event_date }}</td>
+            <td><span class="badge badge-{{ event.status|lower }}">{{ event.status }}</span></td>
+            <td><a href="{{ url_for('main.event_detail', event_id=event.id) }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No events yet. <a href="{{ url_for('main.add_event') }}">Book one now</a>.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

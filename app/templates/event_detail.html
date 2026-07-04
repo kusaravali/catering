@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Event Detail{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{{ event.event_type }} — {{ event.customer.name }}</h1>
+    <span class="badge badge-{{ event.status|lower }}">{{ event.status }}</span>
+</div>
+
+<div class="detail-grid">
+    <div class="detail-box">
+        <h3>Event Info</h3>
+        <p><b>Date:</b> {{ event.event_date }}</p>
+        <p><b>Venue:</b> {{ event.venue or '-' }}</p>
+        <p><b>Guests:</b> {{ event.guest_count }}</p>
+    </div>
+
+    <div class="detail-box">
+        <h3>Actions</h3>
+        <form method="POST" action="{{ url_for('main.update_event_status', event_id=event.id, new_status='Confirmed') }}" style="display:inline;">
+            <button type="submit" class="btn btn-secondary btn-small">Mark Confirmed</button>
+        </form>
+        <form method="POST" action="{{ url_for('main.update_event_status', event_id=event.id, new_status='Completed') }}" style="display:inline;">
+            <button type="submit" class="btn btn-secondary btn-small">Mark Completed</button>
+        </form>
+        <form method="POST" action="{{ url_for('main.update_event_status', event_id=event.id, new_status='Cancelled') }}" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-small">Cancel Event</button>
+        </form>
+        <br><br>
+        <a href="{{ url_for('main.generate_invoice', event_id=event.id) }}" class="btn btn-primary btn-small">Generate / Edit Invoice</a>
+        {% if event.invoice %}
+        <a href="{{ url_for('main.view_invoice', event_id=event.id) }}" class="btn btn-secondary btn-small">View Invoice</a>
+        {% endif %}
+    </div>
+</div>
+
+<h3>Menu Selected</h3>
+<table class="data-table">
+    <thead><tr><th>Dish</th><th>Category</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+    <tbody>
+        {% for line in event.menu_lines %}
+        <tr>
+            <td>{{ line.menu_item.name }}</td>
+            <td>{{ line.menu_item.category }}</td>
+            <td>{{ line.quantity }}</td>
+            <td>₹{{ "%.2f"|format(line.menu_item.price) }}</td>
+            <td>₹{{ "%.2f"|format(line.subtotal()) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No menu items selected.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Staff Assigned</h3>
+<table class="data-table">
+    <thead><tr><th>Name</th><th>Role</th><th>Payment</th></tr></thead>
+    <tbody>
+        {% for s in event.staff %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.role }}</td>
+            <td>₹{{ "%.2f"|format(s.salary_per_event) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No staff assigned.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="cost-summary">
+    <p>Food Cost: ₹{{ "%.2f"|format(event.food_cost()) }}</p>
+    <p>Staff Cost: ₹{{ "%.2f"|format(event.staff_cost()) }}</p>
+    <p class="total"><b>Total Estimated Cost: ₹{{ "%.2f"|format(event.total_cost()) }}</b></p>
+</div>
+{% endblock %}

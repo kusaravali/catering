@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add Customer{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Add Customer</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.name.label }}
+            {{ form.name(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.phone.label }}
+            {{ form.phone(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.address.label }}
+            {{ form.address(class_="input", rows="3") }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Customer</button>
+        <a href="{{ url_for('main.customers') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

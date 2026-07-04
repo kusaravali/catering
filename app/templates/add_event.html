@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Book Event{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Book New Event</h2>
+    {% if not form.customer_id.choices %}
+        <p class="hint">You need at least one customer before booking an event. <a href="{{ url_for('main.add_customer') }}">Add one here</a>.</p>
+    {% endif %}
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.customer_id.label }}
+            {{ form.customer_id(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.event_type.label }}
+            {{ form.event_type(class_="input", placeholder="e.g. Wedding, Birthday, Corporate") }}
+        </div>
+        <div class="form-group">
+            {{ form.event_date.label }}
+            {{ form.event_date(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.venue.label }}
+            {{ form.venue(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.guest_count.label }}
+            {{ form.guest_count(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.status.label }}
+            {{ form.status(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.menu_items.label }}
+            {{ form.menu_items(class_="input multi-select", size="6") }}
+            <small class="hint">Ctrl/Cmd-click to select multiple dishes.</small>
+        </div>
+        <div class="form-group">
+            {{ form.staff_ids.label }}
+            {{ form.staff_ids(class_="input multi-select", size="6") }}
+            <small class="hint">Ctrl/Cmd-click to select multiple staff.</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Book Event</button>
+        <a href="{{ url_for('main.events') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

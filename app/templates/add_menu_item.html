@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add Menu Item{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Add Menu Item</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.name.label }}
+            {{ form.name(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.category.label }}
+            {{ form.category(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.price.label }}
+            {{ form.price(class_="input") }}
+        </div>
+        <div class="form-group">
+            {{ form.description.label }}
+            {{ form.description(class_="input", rows="3") }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Item</button>
+        <a href="{{ url_for('main.menu') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
